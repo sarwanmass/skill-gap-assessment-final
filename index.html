@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PG Skill Gap Analysis Tool</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container glass-panel">
+        
+        <!-- HEADER -->
+        <header>
+            <h1>Skill Gap Analysis <span>for PG Students</span></h1>
+            <p>Assess your capabilities in HR and Development Sectors to identify learning opportunities.</p>
+        </header>
+
+        <main id="app-content">
+            <!-- STEP 1: Welcome & Sector Selection -->
+            <section id="step-1" class="step active">
+                <h2>Choose Your Career Aspiration</h2>
+                <p class="subtitle">Which sector are you aiming for?</p>
+                <div class="card-grid">
+                    <button class="sector-btn" data-sector="hr">
+                        <div class="icon">👥</div>
+                        <h3>Human Resources (HR)</h3>
+                        <p>HR Core Functions, Advanced Excel & Analytics, Labour Codes & Compliance</p>
+                    </button>
+                    <button class="sector-btn" data-sector="ngo">
+                        <div class="icon">🌍</div>
+                        <h3>Social Development / NGO</h3>
+                        <p>Project Management, MEL, Resource Mobilisation, Policy & Sector Knowledge</p>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 2: Assessment Questionnaire -->
+            <section id="step-2" class="step hidden">
+                <div class="nav-bar">
+                    <button id="back-btn" class="secondary-btn">← Back</button>
+                    <h2 id="sector-title">Assessment</h2>
+                </div>
+                
+                <div class="info-box">
+                    <strong>Rating Scale:</strong>
+                    <ul>
+                        <li><strong>1 - None:</strong> No knowledge.</li>
+                        <li><strong>2 - Basic:</strong> Foundational understanding.</li>
+                        <li><strong>3 - Guided:</strong> Can perform with supervision.</li>
+                        <li><strong>4 - Independent:</strong> Can perform independently. (Target for PG)</li>
+                        <li><strong>5 - Lead:</strong> Can lead and teach others.</li>
+                    </ul>
+                </div>
+
+                <form id="assessment-form">
+                    <div id="questions-container">
+                        <!-- Questions will be dynamically injected here via JS -->
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn">Analyze My Skill Gap ✨</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- STEP 3: Results Dashboard -->
+            <section id="step-3" class="step hidden">
+                <h2>Your Personal Skill Gap Report</h2>
+                <div class="results-grid">
+                    <div class="chart-container glass-panel-inner">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <div class="insights-container glass-panel-inner">
+                        <h3>Key Insights & Focus Areas</h3>
+                        <div id="insights-content">
+                            <!-- Insights dynamically injected -->
+                        </div>
+                        <button id="restart-btn" class="primary-btn mt-4">Take Another Assessment</button>
+                    </div>
+                </div>
+                
+                <div class="detailed-breakdown glass-panel-inner mt-4">
+                    <h3>Detailed Breakdown</h3>
+                    <div class="table-responsive">
+                        <table id="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Practical Skill</th>
+                                    <th class="text-center">Your Level</th>
+                                    <th class="text-center">Target</th>
+                                    <th class="text-center">Execution Gap</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-table-body">
+                                <!-- Table rows injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
